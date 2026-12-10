@@ -210,7 +210,7 @@ prettyImplTTImp = assert_total $ MkPretty $ \p,v => case v of
     let (args,res) := unLambda lamTy
         pargs      := prettyPrec (User 3) <$> args
         pres       := prettyPrec (User 3) res
-        fst        := prettyPrec (User 3) $ MkArg rig pinfo mnm argTy
+        fst        := prettyPrec (User 3) $ MkArg (fromMaybe MW rig) pinfo mnm argTy
      in op p 3 fst $ (".=>",) <$> (pargs ++ [pres])
 
   ILet _ _ rig nm nTy nVal scope =>

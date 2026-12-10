@@ -11,6 +11,7 @@ module Language.Reflection.Syntax
 
 import Data.String
 import Data.List1
+import Data.Maybe
 import Language.Reflection
 
 %default total
@@ -377,7 +378,7 @@ unPi tpe                 = ([],tpe)
 ||| Extracts the arguments from a lambda.
 export
 unLambda : TTImp -> (List Arg, TTImp)
-unLambda (ILam _ c p n at rt) = mapFst (MkArg c p n at ::) $ unLambda rt
+unLambda (ILam _ c p n at rt) = mapFst (MkArg (fromMaybe MW c) p n at ::) $ unLambda rt
 unLambda tpe                  = ([],tpe)
 
 --------------------------------------------------------------------------------
@@ -389,7 +390,7 @@ unLambda tpe                  = ([],tpe)
 ||| This passes the fields of `Arg` to `ILam EmptyFC`
 public export
 lam : (arg : Arg) -> (lamTy : TTImp) -> TTImp
-lam (MkArg c p n t) = ILam EmptyFC c p n t
+lam (MkArg c p n t) = ILam EmptyFC (Just c) p n t
 
 --------------------------------------------------------------------------------
 --          Function Types
