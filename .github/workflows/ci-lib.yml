@@ -24,10 +24,10 @@ jobs:
       PACK_DIR: /root/.pack
     strategy:
       fail-fast: false
-    container: ghcr.io/stefan-hoeck/idris2-pack:latest
+    container: ghcr.io/idris-community/idris2-pack:latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Build lib
         run: pack typecheck elab-util
       - name: Build docs
