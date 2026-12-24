@@ -425,7 +425,7 @@ public export
 data PArg : (n : Nat) -> Type where
   PPar      : Fin n -> PArg n
   PVar      : Name -> PArg n
-  PLam      : Count -> PiInfo TTImp -> Maybe Name -> PArg n -> PArg n -> PArg n
+  PLam      : Maybe Count -> PiInfo TTImp -> Maybe Name -> PArg n -> PArg n -> PArg n
   PApp      : (x,y : PArg n) -> PArg n
   PNamedApp : PArg n -> Name -> PArg n -> PArg n
   PAutoApp  : PArg n -> PArg n -> PArg n
@@ -667,4 +667,3 @@ getParamInfo' n = do
 export %macro
 getParamInfo : Name -> Elab ParamTypeInfo
 getParamInfo = getParamInfo'
-
